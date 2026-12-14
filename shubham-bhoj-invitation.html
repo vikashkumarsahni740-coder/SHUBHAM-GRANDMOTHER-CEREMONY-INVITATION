@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f3e9">
+<title>सादर निमंत्रण | शुभम परिवार</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap');
+
+:root{
+  --paper:#fffdf8;--ivory:#f7f1e6;--gold:#b99a62;--gold2:#dfc99d;
+  --ink:#706044;--muted:#9b896c;--sage:#7c866d;--line:#e8dcc4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9e1d3;color:var(--ink);font-family:'Tiro Devanagari Hindi',serif}
+button,a{font:inherit}
+button{cursor:pointer}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:22px 16px}
+.opening{background:radial-gradient(ellipse at 50% 42%,#fffdf8 0,#f4ecdc 58%,#e6d9c1 100%);overflow:hidden}
+.opening-inner{width:min(100%,390px);text-align:center}
+.kicker{font:italic 17px 'Cormorant Garamond',serif;letter-spacing:2px;color:#a68c5d;margin:0 0 26px}
+.envelope-wrap{perspective:1200px;filter:drop-shadow(0 22px 28px #7e684322)}
+.envelope{height:510px;position:relative;background:linear-gradient(135deg,#fffefa,#f4ecdc);border:1px solid #e4d4b5;overflow:hidden;isolation:isolate}
+.emboss{position:absolute;inset:18px;border:1px solid #e5d8bf;pointer-events:none}
+.emboss:before,.emboss:after{content:"";position:absolute;inset:10px;border:1px solid #f0e7d7}
+.floral{position:absolute;color:#c9ae7b;opacity:.56;font-size:68px;line-height:1}
+.floral.a{top:70px;left:12px;transform:rotate(-25deg)}
+.floral.b{top:70px;right:12px;transform:rotate(25deg)}
+.floral.c{bottom:38px;left:50%;transform:translateX(-50%);font-size:88px}
+.envelope-glow{position:absolute;width:230px;height:230px;left:50%;top:42%;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffe9a7aa,transparent 68%);z-index:1;opacity:.85}
+.envelope-front{position:absolute;inset:0;z-index:2;background:linear-gradient(145deg,transparent 49.7%,#e9ddc7 50%,#f8f2e7 50.5%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.envelope-front:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#f1e7d5 0 49.5%,transparent 50%),linear-gradient(-35deg,#f1e7d5 0 49.5%,transparent 50%);opacity:.68}
+.flap{position:absolute;z-index:5;top:0;left:0;width:100%;height:54%;background:linear-gradient(145deg,#fffdf8,#e9ddc7);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.35s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 5px 5px #806b3b22)}
+.seal{position:absolute;z-index:7;left:50%;top:42%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff8e9,#d5bd8d 75%,#a98a53);border:5px double #b99b66;box-shadow:0 5px 18px #8d704333;color:#8b7045;font:italic 30px 'Cormorant Garamond',serif;transition:opacity .45s,transform .6s}
+.opening.opened .flap{transform:rotateX(180deg)}
+.opening.opened .seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.opening.opened .envelope{animation:fadeEnvelope .8s 1s forwards}
+@keyframes fadeEnvelope{to{opacity:0;transform:translateY(-20px) scale(.96)}}
+.open-hint{font:italic 16px 'Cormorant Garamond',serif;letter-spacing:1px;color:#a68c5d;margin:23px 0 12px}
+.open-btn,.gold-btn{border:1px solid #c7aa75;background:linear-gradient(135deg,#c6a66d,#9e804e);color:white;border-radius:40px;padding:13px 28px;box-shadow:0 7px 18px #92784a33}
+.open-btn{font:500 13px 'Cormorant Garamond',serif;letter-spacing:2px}
+.invitation{display:none;background:var(--paper);overflow:hidden}
+.invitation.visible{display:block;animation:pageIn .9s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.page{max-width:520px;margin:auto;position:relative;text-align:center;padding:62px 28px}
+.page:before{content:"";position:absolute;inset:15px;border:1px solid var(--line);pointer-events:none}
+.page:after{content:"";position:absolute;inset:22px;border:1px solid #f1e9dc;pointer-events:none}
+.page>*{position:relative;z-index:1}
+.eyebrow{font:italic 15px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold)}
+.flourish{font:30px 'Cormorant Garamond',serif;color:#c5a66f;margin:18px 0}
+h1,h2,h3{font-weight:400}
+h1{font:italic 42px 'Cormorant Garamond',serif;color:#a58a59;margin:16px 0}
+h2{font-size:25px;color:var(--sage);margin:15px 0}
+.lead{font-size:16px;line-height:2.1;color:#81745e}
+.date-page{background:linear-gradient(180deg,#f7f1e6,#fffdf8)}
+.date-heading{font:italic 32px 'Cormorant Garamond',serif;color:#a88c5a}
+.date-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0}
+.date-tile{background:#fffefa;border:1px solid #e4d6bb;padding:19px 4px 14px;box-shadow:0 8px 20px #a58a5910}
+.date-tile strong{display:block;font:600 28px 'Cormorant Garamond',serif;color:#a88c5a}
+.date-tile span{font:11px 'Cormorant Garamond',serif;letter-spacing:2px;color:#9a896d}
+.live-panel{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 8px;margin-top:15px}
+.live-label{font:italic 20px 'Cormorant Garamond',serif;color:#a88c5a}
+.clock{font:600 17px 'Cormorant Garamond',serif;letter-spacing:1px;color:#776548;margin-top:9px}
+.countdown{font:500 25px 'Cormorant Garamond',serif;color:#9b8050;margin-top:8px;letter-spacing:1px}
+.count-caption{font-size:12px;color:#97876b;margin-top:5px}
+.message-page{background:#fffdf8}
+.message{font-size:16px;line-height:2.25;color:#786d59;margin:22px 0 0}
+.name{color:#68765d;font-weight:bold}
+.location-page{background:#f5f0e5}
+.location-card{background:#fffdf8;border:1px solid #e1d2b5;padding:26px 15px;margin-top:24px}
+.location-card h2{margin:8px 0}
+.map-btn{display:inline-block;margin-top:19px;text-decoration:none;border-radius:30px;background:#78836b;color:white;padding:13px 23px;font-size:14px}
+.share-page{background:#fffdf8}
+.share-btn{margin-top:18px}
+.footer{text-align:center;background:#eee7d9;padding:38px 20px;color:#9b8359}
+.footer .flourish{margin:0 0 8px}
+.small-note{font-size:13px;line-height:1.9;color:#97876b}
+@media(max-width:380px){.envelope{height:465px}h1{font-size:36px}.page{padding:53px 23px}.date-tile strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<section class="screen opening" id="opening">
+  <div class="opening-inner">
+    <p class="kicker">A HUMBLE INVITATION</p>
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope">
+        <div class="emboss"></div>
+        <div class="envelope-glow"></div>
+        <div class="floral a">❀</div>
+        <div class="floral b">❀</div>
+        <div class="floral c">❁</div>
+        <div class="envelope-front"></div>
+        <div class="flap"></div>
+        <div class="seal">S</div>
+      </div>
+    </div>
+    <p class="open-hint">A message of remembrance & togetherness</p>
+    <button class="open-btn" id="openBtn" onclick="openInvitation()">OPEN INVITATION ✧</button>
+    <p class="small-note" style="margin-top:15px">निमंत्रण देखने के लिए ऊपर टैप करें</p>
+  </div>
+</section>
+
+<main class="invitation" id="invitation">
+  <section class="page">
+    <div class="eyebrow">WITH RESPECT & PRAYERS</div>
+    <div class="flourish">✧ ❀ ✧</div>
+    <h1>सादर निमंत्रण</h1>
+    <h2>एक विनम्र आमंत्रण</h2>
+    <p class="lead">प्रिय मित्रों एवं शुभचिंतकों,<br>आप सभी से सादर अनुरोध है।</p>
+    <div class="flourish">❁</div>
+    <p class="small-note">शुभम एवं उनके परिवार की ओर से</p>
+  </section>
+
+  <section class="page date-page">
+    <div class="eyebrow">THE DATE & TIME</div>
+    <div class="flourish">✦</div>
+    <div class="date-heading">भोज का दिन</div>
+    <div class="date-row">
+      <div class="date-tile"><strong>14</strong><span>DATE</span></div>
+      <div class="date-tile"><strong>DEC</strong><span>MONTH</span></div>
+      <div class="date-tile"><strong>2026</strong><span>YEAR</span></div>
+    </div>
+    <p class="lead">सोमवार · शाम 7:00 बजे तक</p>
+    <div class="live-panel">
+      <div class="live-label">समय चल रहा है</div>
+      <div class="clock" id="liveClock">--:--:--</div>
+      <div class="countdown" id="countdown">-- : -- : --</div>
+      <div class="count-caption" id="countCaption">शाम 7:00 बजे तक शेष समय</div>
+    </div>
+  </section>
+
+  <section class="page message-page">
+    <div class="eyebrow">IN LOVING MEMORY</div>
+    <div class="flourish">❀</div>
+    <h2>भावपूर्ण श्रद्धांजलि</h2>
+    <p class="message">
+      अत्यंत दुःख के साथ सूचित करना पड़ रहा है कि हमारे प्रिय मित्र
+      <span class="name">शुभम</span> की दादी जी का स्वर्गवास हो गया है।
+      <br><br>
+      उनकी स्मृति में आयोजित भोज में आप सभी मित्रों को सादर आमंत्रित किया जाता है।
+      <br><br>
+      आप सभी से विनम्र निवेदन है कि अपनी उपस्थिति प्रदान कर दिवंगत आत्मा को श्रद्धांजलि अर्पित करें तथा शोकाकुल परिवार को अपना स्नेह एवं सहयोग दें।
+    </p>
+    <div class="flourish">✧</div>
+  </section>
+
+  <section class="page location-page">
+    <div class="eyebrow">VENUE & LOCATION</div>
+    <div class="flourish">⌖</div>
+    <h1>भोज स्थल</h1>
+    <div class="location-card">
+      <h2>शुभम का घर</h2>
+      <p class="lead">चेरन (Cheran)</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/qxNN9L18fbN7vGcv8" target="_blank" rel="noopener">📍 GOOGLE MAPS पर रास्ता देखें</a>
+    </div>
+  </section>
+
+  <section class="page share-page">
+    <div class="flourish">❀</div>
+    <h2>आपकी उपस्थिति सादर प्रार्थनीय है।</h2>
+    <p class="lead">सादर आमंत्रित<br>आपका मित्र मंडल</p>
+    <button class="gold-btn share-btn" onclick="shareInvitation()">↗ दोस्तों को निमंत्रण भेजें</button>
+    <p class="small-note" style="margin-top:15px">इस पेज का लिंक अपने मित्रों के साथ साझा करें।</p>
+  </section>
+
+  <footer class="footer">
+    <div class="flourish">ॐ शांति</div>
+    <p>दिवंगत आत्मा को भावपूर्ण श्रद्धांजलि</p>
+  </footer>
+</main>
+
+<script>
+const EVENT_TIME = new Date('2026-12-14T19:00:00+05:30');
+
+function openInvitation(){
+  const opening = document.getElementById('opening');
+  opening.classList.add('opened');
+  document.getElementById('openBtn').disabled = true;
+  setTimeout(()=>{
+    opening.style.display='none';
+    document.getElementById('invitation').classList.add('visible');
+    window.scrollTo({top:0,behavior:'smooth'});
+    updateTime();
+  },1350);
+}
+
+function updateTime(){
+  const now = new Date();
+  document.getElementById('liveClock').textContent =
+    new Intl.DateTimeFormat('en-IN',{
+      timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',
+      hour12:true
+    }).format(now);
+
+  const diff = EVENT_TIME.getTime() - now.getTime();
+  const countdown = document.getElementById('countdown');
+  const caption = document.getElementById('countCaption');
+
+  if(diff > 0){
+    const days = Math.floor(diff/86400000);
+    const hours = Math.floor((diff%86400000)/3600000);
+    const mins = Math.floor((diff%3600000)/60000);
+    const secs = Math.floor((diff%60000)/1000);
+    countdown.textContent = `${days} दिन  ${String(hours).padStart(2,'0')} : ${String(mins).padStart(2,'0')} : ${String(secs).padStart(2,'0')}`;
+    caption.textContent = 'शाम 7:00 बजे तक शेष समय';
+  }else{
+    countdown.textContent = 'भोज का समय हो गया है';
+    caption.textContent = 'आपका स्वागत है।';
+  }
+}
+updateTime();
+setInterval(updateTime,1000);
+
+async function shareInvitation(){
+  const pageUrl = window.location.href;
+  const text = 'शुभम के परिवार की ओर से सादर निमंत्रण। आज 14 दिसंबर 2026, शाम 7:00 बजे तक। स्थान: चेरन, शुभम का घर।';
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title:'सादर निमंत्रण | शुभम परिवार',
+        text:text,
+        url:pageUrl.startsWith('http') ? pageUrl : undefined
+      });
+    }catch(e){}
+  }else{
+    try{
+      await navigator.clipboard.writeText(text + '\n' + pageUrl);
+      alert('निमंत्रण कॉपी हो गया। अब WhatsApp पर भेजें।');
+    }catch(e){
+      alert('इस पेज को Vercel पर प्रकाशित करने के बाद शेयर करें।');
+    }
+  }
+}
+</script>
+</body>
+</html>
